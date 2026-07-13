@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TERRAS Formular-Kacheln</title>
+  <style>
+    :root {
+      --terras-red: #9f2525;
+      --terras-red-dark: #6e191b;
+      --graphite: #242928;
+      --graphite-soft: #3b403f;
+      --mist: #f4f0ec;
+      --stone: #cfc7bf;
+      --white: #ffffff;
+      --shadow: 0 22px 52px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(172, 35, 36, 0.88) 0, rgba(172, 35, 36, 0.46) 24%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(161, 34, 35, 0.74) 0, rgba(161, 34, 35, 0.42) 22%, transparent 48%),
+        radial-gradient(circle at 72% 8%, rgba(244, 240, 236, 0.42) 0, rgba(244, 240, 236, 0.2) 18%, transparent 38%),
+        linear-gradient(116deg, #26302f 0%, #554849 38%, #8e2a2b 100%);
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent 34%, rgba(0, 0, 0, 0.24)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 28%, rgba(0, 0, 0, 0.1));
+    }
+
+    .stage {
+      position: relative;
+      width: min(1120px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 30px;
+      display: grid;
+      align-content: center;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-wrap img {
+      display: block;
+      width: min(330px, 72vw);
+      height: auto;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .tile {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      color: var(--white);
+      text-decoration: none;
+      background:
+        linear-gradient(145deg, rgba(244, 240, 236, 0.12), rgba(255, 255, 255, 0.04)),
+        rgba(36, 41, 40, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
+    }
+
+    .tile::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 7px;
+      content: "";
+      background: linear-gradient(180deg, var(--terras-red), #d7cec5);
+    }
+
+    .tile:hover {
+      transform: translateY(-5px);
+      border-color: rgba(244, 240, 236, 0.55);
+      background:
+        linear-gradient(145deg, rgba(159, 37, 37, 0.22), rgba(255, 255, 255, 0.05)),
+        rgba(36, 41, 40, 0.9);
+    }
+
+    .tile:focus-visible {
+      outline: 3px solid rgba(244, 240, 236, 0.72);
+      outline-offset: 4px;
+    }
+
+    .tile-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 300px;
+      padding: 26px 28px 25px 30px;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 18px;
+    }
+
+    .icon-panel {
+      display: grid;
+      place-items: center;
+      width: 118px;
+      height: 118px;
+      padding: 16px;
+      color: #0f1110;
+      background: rgba(244, 240, 236, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .icon-panel img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .tile-copy {
+      align-self: end;
+      padding-top: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 460px;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .tile-copy p {
+      margin: 13px 0 0;
+      max-width: 48ch;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+      min-height: 46px;
+      padding: 0 17px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      background: var(--terras-red);
+      border-radius: 6px;
+    }
+
+    .tile:hover .cta {
+      background: #b82b2c;
+    }
+
+    .cta svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 860px) {
+      .stage {
+        padding: 20px;
+      }
+
+      .tile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stage {
+        padding: 14px;
+      }
+
+      .tile-inner {
+        min-height: 270px;
+        padding: 22px 22px 22px 25px;
+      }
+
+      .icon-panel {
+        width: 92px;
+        height: 92px;
+        padding: 12px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="TERRAS monday Service">
+    <div class="logo-wrap" aria-hidden="true">
+      <img src="assets/terras-logo-weiss.png" alt="">
+    </div>
+
+    <section class="tile-grid">
+      <a
+        class="tile"
+        href="https://forms.monday.com/forms/05d78c8f6653425defd8677158c8fc0a?r=euc1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Hilfe und Probleme Anfrage starten"
+      >
+        <div class="tile-inner">
+          <div class="tile-top">
+            <span class="icon-panel" aria-hidden="true">
+              <img src="assets/icon-baustelle.png" alt="">
+            </span>
+          </div>
+          <div class="tile-copy">
+            <h2>Hilfe und Probleme</h2>
+            <p>Melde eine Störung, ein technisches Problem oder eine Frage rund um monday.</p>
+          </div>
+          <span class="cta">
+            Anfrage starten
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <a
+        class="tile"
+        href="https://forms.monday.com/forms/05d78c8f6653425defd8677158c8fc0a?r=euc1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Neues Board anfragen Anfrage starten"
+      >
+        <div class="tile-inner">
+          <div class="tile-top">
+            <span class="icon-panel" aria-hidden="true">
+              <img src="assets/icon-wip.png" alt="">
+            </span>
+          </div>
+          <div class="tile-copy">
+            <h2>Neues Board anfragen</h2>
+            <p>Fordere ein neues Board für dein Team, einen Prozess oder ein Projekt an.</p>
+          </div>
+          <span class="cta">
+            Anfrage starten
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </section>
+
+    <p class="footer-note">TERRAS Holding GmbH · monday Anfrageportal</p>
+  </main>
+</body>
+</html>
